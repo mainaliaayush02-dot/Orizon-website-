@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-navy-950: #060b14;
+  --color-navy-900: #0a1124;
+  --color-navy-800: #121f3d;
+  --color-navy-700: #1e2e55;
+  --color-gold-500: #c5a059;
+  --color-gold-400: #dfca8e;
+  --color-gold-700: #8c6d3b;
+  --color-alabaster: #fbfbfa;
+  --color-pearl: #f3f4f6;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  overflow-x: hidden;
+  width: 100%;
+}
+
+body {
+  background-color: #060b14;
+  color: #f1f5f9;
+  font-family: var(--font-jakarta), sans-serif;
+  overflow-x: hidden;
+  width: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom editorial selection */
+::selection {
+  background-color: #c5a059;
+  color: #060b14;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #060b14;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e2e55;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c5a059;
+}
+
+/* Mobile Navigation Drawer Slide Animation */
+@keyframes drawerSlideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-in {
+  animation: drawerSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+
