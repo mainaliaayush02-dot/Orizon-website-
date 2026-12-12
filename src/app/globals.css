@@ -3,28 +3,26 @@
 @tailwind utilities;
 
 :root {
-  --color-navy-950: #060b14;
-  --color-navy-900: #0a1124;
-  --color-navy-800: #121f3d;
-  --color-navy-700: #1e2e55;
-  --color-gold-500: #c5a059;
-  --color-gold-400: #dfca8e;
-  --color-gold-700: #8c6d3b;
-  --color-alabaster: #fbfbfa;
-  --color-pearl: #f3f4f6;
+  --color-midnight: #0e1624;
+  --color-midnight-surface: #152033;
+  --color-midnight-border: #22314b;
+  --color-orizon-gold: #eeb763;
+  --color-highlight-gold: #fcdb93;
+  --color-deep-bronze: #b07932;
+  --color-white: #ffffff;
+  --color-soft-surface: #f8f6f2;
 }
 
 html {
   scroll-behavior: smooth;
-  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   overflow-x: hidden;
   width: 100%;
 }
 
 body {
-  background-color: #060b14;
-  color: #f1f5f9;
-  font-family: var(--font-jakarta), sans-serif;
+  background-color: #ffffff;
+  color: #0e1624;
+  font-family: var(--font-montserrat), sans-serif;
   overflow-x: hidden;
   width: 100%;
   text-rendering: optimizeLegibility;
@@ -33,8 +31,8 @@ body {
 
 /* Custom editorial selection */
 ::selection {
-  background-color: #c5a059;
-  color: #060b14;
+  background-color: #eeb763;
+  color: #0e1624;
 }
 
 /* Custom subtle scrollbar */
@@ -42,14 +40,14 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #060b14;
+  background: #0e1624;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e2e55;
+  background: #22314b;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #c5a059;
+  background: #eeb763;
 }
 
 /* Mobile Navigation Drawer Slide Animation */
@@ -66,4 +64,107 @@ body {
   animation: drawerSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* Official Orizon Brand Emblem Sequence (Web-Native Reveal) */
+@keyframes orizonStageReveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
 
+@keyframes orizonGoldBloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  45% {
+    opacity: 0.9;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+}
+
+@keyframes orizonMaskReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes orizonBandReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.orizon-reveal-stage {
+  opacity: 0;
+}
+.orizon-reveal-active .orizon-reveal-stage {
+  animation: orizonStageReveal 0.55s ease-out forwards;
+}
+
+.orizon-reveal-glow {
+  opacity: 0;
+}
+.orizon-reveal-active .orizon-reveal-glow {
+  animation: orizonGoldBloom 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+
+.orizon-reveal-horizon {
+  opacity: 0;
+}
+.orizon-reveal-active .orizon-reveal-horizon {
+  animation: orizonMaskReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+}
+
+.orizon-reveal-wordmark {
+  opacity: 0;
+}
+.orizon-reveal-active .orizon-reveal-wordmark {
+  animation: orizonBandReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.8s forwards;
+}
+
+.orizon-reveal-tagline {
+  opacity: 0;
+}
+.orizon-reveal-active .orizon-reveal-tagline {
+  animation: orizonBandReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.2s forwards;
+}
+
+.orizon-reveal-final {
+  opacity: 0;
+}
+.orizon-reveal-active .orizon-reveal-final {
+  animation: orizonStageReveal 0.45s ease-out 1.75s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orizon-reveal-stage,
+  .orizon-reveal-horizon,
+  .orizon-reveal-wordmark,
+  .orizon-reveal-tagline,
+  .orizon-reveal-final {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .orizon-reveal-glow {
+    opacity: 0 !important;
+    animation: none !important;
+  }
+}

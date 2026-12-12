@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google';
+import { Cormorant_Garamond, Montserrat } from 'next/font/google';
 import Header from '@/components/common/Header';
 import Footer from '@/components/common/Footer';
 import './globals.css';
@@ -13,25 +13,34 @@ export const viewport: Viewport = {
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
   variable: '--font-cormorant',
-  weight: ['400', '500', '600', '700'],
+  weight: ['500', '600', '700'],
   display: 'swap',
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const montserrat = Montserrat({
   subsets: ['latin'],
-  variable: '--font-jakarta',
-  weight: ['400', '500', '600', '700'],
+  variable: '--font-montserrat',
+  weight: ['300', '400', '500', '600', '700'],
   display: 'swap',
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.orizonconsultinggroup.com'),
   title: 'Orizon Consulting Group | Expanding Organizational Horizon',
-  description: 'Multidisciplinary business consulting and project management firm in Kathmandu, Nepal. The right solution before the right provider.',
-  keywords: ['Business Consulting', 'Project Management', 'Kathmandu Nepal', 'Strategy', 'Orizon Consulting Group', 'Growth Systems'],
+  description:
+    'Multidisciplinary business consulting and project management firm in Kathmandu, Nepal. The right solution before the right provider.',
+  keywords: [
+    'Business Consulting',
+    'Project Management',
+    'Kathmandu Nepal',
+    'Strategy',
+    'Orizon Consulting Group',
+    'Growth Systems',
+  ],
   openGraph: {
     title: 'Orizon Consulting Group | Expanding Organizational Horizon',
-    description: 'The right solution before the right provider. Multidisciplinary business consulting and project management institution.',
+    description:
+      'The right solution before the right provider. Multidisciplinary business consulting and project management institution.',
     url: 'https://www.orizonconsultinggroup.com',
     siteName: 'Orizon Consulting Group',
     images: [
@@ -53,10 +62,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${jakarta.variable}`}>
-      <body className="bg-navy-950 text-slate-100 font-sans antialiased flex flex-col min-h-screen">
+    <html lang="en" className={`${cormorant.variable} ${montserrat.variable}`}>
+      <body className="bg-white text-ink font-sans antialiased flex flex-col min-h-screen">
         <Header />
-        <main className="flex-grow pt-[80px]">{children}</main>
+        <main className="flex-grow pt-[72px] sm:pt-[80px]">{children}</main>
         <Footer />
       </body>
     </html>

@@ -1,8 +1,9 @@
 import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import SectionHeader from '@/components/common/SectionHeader';
 import { INDUSTRY_SECTORS, CLIENT_ENGAGEMENTS, PRODUCT_SYSTEMS } from '@/data/content';
-import { CheckCircle2, ArrowRight, ArrowLeft } from 'lucide-react';
+import { CheckCircle2, ArrowRight } from 'lucide-react';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -42,11 +43,11 @@ export default async function IndustryDetailPage({ params }: Props) {
   );
 
   return (
-    <div className="flex flex-col w-full bg-navy-950">
-      {/* HEADER & BREADCRUMB */}
-      <section className="py-16 sm:py-24 border-b border-navy-800">
+    <div className="flex flex-col w-full bg-white text-ink">
+      {/* HEADER & BREADCRUMB (MIDNIGHT #0E1624) */}
+      <section className="py-12 lg:py-16 bg-navy-950 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav className="flex items-center gap-2 text-xs text-slate-400 mb-6">
+          <nav className="flex flex-wrap items-center gap-2 text-xs text-slate-300 mb-6">
             <Link href="/" className="hover:text-gold-400">Home</Link>
             <span>/</span>
             <Link href="/industries-experience" className="hover:text-gold-400">Industries</Link>
@@ -54,48 +55,46 @@ export default async function IndustryDetailPage({ params }: Props) {
             <span className="text-gold-500 font-semibold">{sector.name}</span>
           </nav>
 
-          <div className="max-w-3xl">
-            <span className="text-xs font-mono uppercase tracking-widest text-gold-500 font-bold">
-              INDUSTRY SECTOR PROFILE
+          <div className="max-w-[70ch]">
+            <span className="text-xs font-sans uppercase tracking-[0.12em] text-gold-500 font-semibold">
+              Industry Sector Profile
             </span>
-            <h1 className="font-display font-medium text-4xl sm:text-6xl text-white tracking-tight mt-2">
+            <h1 className="font-display font-semibold text-[36px] md:text-[56px] text-white tracking-[0.02em] leading-[1.15] mt-2">
               {sector.name}
             </h1>
-            <p className="mt-6 text-base sm:text-lg text-slate-300 leading-relaxed font-light">
+            <p className="mt-4 text-base text-slate-200 leading-[1.7] font-normal">
               {sector.economicContext}
             </p>
           </div>
         </div>
       </section>
 
-      {/* SECTOR CHALLENGES & REQUIREMENTS */}
-      <section className="py-20 bg-navy-900 border-b border-navy-800">
+      {/* SECTOR CHALLENGES & REQUIREMENTS (WHITE #FFFFFF) */}
+      <section className="py-14 sm:py-16 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-            {/* Challenges */}
-            <div className="p-8 rounded-lg bg-navy-950 border border-navy-800">
-              <h3 className="font-display text-2xl text-white mb-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="p-6 sm:p-8 rounded-sm bg-pearl border border-slate-200 border-t-4 border-t-gold-700">
+              <h2 className="font-sans text-lg sm:text-xl font-semibold uppercase tracking-[0.06em] text-ink mb-4">
                 Primary Industry Challenges
-              </h3>
+              </h2>
               <ul className="space-y-3">
                 {sector.challenges.map((c, i) => (
-                  <li key={i} className="text-sm text-slate-300 flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-gold-500 mt-2 shrink-0" />
+                  <li key={i} className="text-sm text-muted flex items-start gap-2.5 leading-relaxed">
+                    <span className="w-1.5 h-1.5 rounded-full bg-gold-700 mt-2 shrink-0" />
                     <span>{c}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Requirements */}
-            <div className="p-8 rounded-lg bg-navy-950 border border-navy-800">
-              <h3 className="font-display text-2xl text-white mb-4">
-                Organizational Capabilities Required
-              </h3>
+            <div className="p-6 sm:p-8 rounded-sm bg-pearl border border-slate-200 border-t-4 border-t-gold-700">
+              <h2 className="font-sans text-lg sm:text-xl font-semibold uppercase tracking-[0.06em] text-ink mb-4">
+                Capabilities Required
+              </h2>
               <ul className="space-y-3">
                 {sector.capabilitiesRequired.map((r, i) => (
-                  <li key={i} className="text-sm text-slate-300 flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-gold-500 mt-1 shrink-0" />
+                  <li key={i} className="text-sm text-muted flex items-start gap-2.5 leading-relaxed">
+                    <CheckCircle2 className="w-4 h-4 text-gold-700 mt-1 shrink-0" />
                     <span>{r}</span>
                   </li>
                 ))}
@@ -105,22 +104,23 @@ export default async function IndustryDetailPage({ params }: Props) {
         </div>
       </section>
 
-      {/* RELEVANT CAPABILITIES */}
-      <section className="py-20 bg-navy-950 border-b border-navy-800">
+      {/* RELEVANT CAPABILITIES (WARM SURFACE #F8F6F2) */}
+      <section className="py-14 sm:py-16 bg-pearl border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-xs uppercase tracking-widest font-semibold text-gold-500 mb-2">
-            Applicable Services
-          </h2>
-          <h3 className="font-display text-3xl text-white mb-8">
-            How Orizon supports the {sector.name} sector.
-          </h3>
+          <SectionHeader
+            eyebrow="Applicable Services"
+            title={`How Orizon Supports ${sector.name}`}
+            lightCanvas
+          />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {sector.relevantPractices.map((practiceName) => (
-              <div key={practiceName} className="p-6 rounded bg-navy-900 border border-navy-800">
-                <span className="text-xs font-mono text-gold-500 font-bold block mb-1">PRACTICE AREA</span>
-                <h4 className="font-display text-xl text-white">{practiceName}</h4>
-                <p className="text-xs text-slate-400 mt-2">
+              <div key={practiceName} className="p-6 rounded-sm bg-white border border-slate-200">
+                <span className="text-xs font-sans uppercase tracking-[0.08em] text-muted font-semibold block mb-1">
+                  Practice Area
+                </span>
+                <h3 className="font-sans text-lg font-semibold text-ink">{practiceName}</h3>
+                <p className="text-sm text-muted mt-2 leading-relaxed">
                   Targeted consulting advisory and operational structuring tailored for {sector.name} organizations.
                 </p>
               </div>
@@ -129,33 +129,32 @@ export default async function IndustryDetailPage({ params }: Props) {
         </div>
       </section>
 
-      {/* RELEVANT PRODUCTS (GROWTH SYSTEMS) */}
+      {/* RELEVANT PRODUCTS (WHITE #FFFFFF) */}
       {relatedProducts.length > 0 && (
-        <section className="py-20 bg-navy-900 border-b border-navy-800">
+        <section className="py-14 sm:py-16 bg-white border-b border-slate-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-xs uppercase tracking-widest font-semibold text-gold-500 mb-2">
-              Turnkey Growth Solutions
-            </h2>
-            <h3 className="font-display text-3xl text-white mb-8">
-              Relevant specialized systems for {sector.name}.
-            </h3>
+            <SectionHeader
+              eyebrow="Turnkey Growth Solutions"
+              title={`Specialized Systems for ${sector.name}`}
+              lightCanvas
+            />
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {relatedProducts.map((p) => (
-                <div key={p.slug} className="p-8 rounded-lg bg-navy-950 border border-gold-500/40 flex flex-col justify-between">
+                <div key={p.slug} className="p-6 sm:p-8 rounded-sm bg-pearl border border-slate-200 border-l-4 border-l-gold-700 flex flex-col justify-between">
                   <div>
-                    <span className="text-xs font-mono uppercase tracking-widest text-gold-500 font-bold">
-                      GROWTH SYSTEM
+                    <span className="text-xs font-sans uppercase tracking-[0.1em] text-ink font-semibold">
+                      Growth System
                     </span>
-                    <h4 className="font-display text-2xl text-white mt-1">{p.title}</h4>
-                    <p className="text-xs text-slate-300 mt-3 leading-relaxed">{p.problemAddressed}</p>
+                    <h3 className="font-sans text-xl font-semibold text-ink mt-1">{p.title}</h3>
+                    <p className="text-sm text-muted mt-3 leading-relaxed">{p.problemAddressed}</p>
                   </div>
-                  <div className="mt-6 pt-4 border-t border-navy-800">
+                  <div className="mt-6 pt-4 border-t border-slate-200">
                     <Link
                       href={`/products/${p.slug}`}
-                      className="text-xs font-semibold text-gold-400 hover:text-gold-300 inline-flex items-center gap-1"
+                      className="text-xs font-sans font-semibold uppercase tracking-[0.08em] text-ink hover:text-gold-700 inline-flex items-center gap-1.5"
                     >
-                      Explore {p.title} Architecture <ArrowRight className="w-3.5 h-3.5" />
+                      Explore {p.title} <ArrowRight className="w-3.5 h-3.5 text-gold-700" />
                     </Link>
                   </div>
                 </div>
@@ -165,31 +164,30 @@ export default async function IndustryDetailPage({ params }: Props) {
         </section>
       )}
 
-      {/* SELECTED CASE STUDIES */}
+      {/* SELECTED CASE STUDIES (WARM SURFACE #F8F6F2) */}
       {relatedEngagements.length > 0 && (
-        <section className="py-20 bg-navy-950 border-b border-navy-800">
+        <section className="py-14 sm:py-16 bg-pearl border-b border-slate-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-xs uppercase tracking-widest font-semibold text-gold-500 mb-2">
-              Track Record
-            </h2>
-            <h3 className="font-display text-3xl text-white mb-8">
-              Selected {sector.name} engagements.
-            </h3>
+            <SectionHeader
+              eyebrow="Track Record"
+              title={`Selected ${sector.name} Engagements`}
+              lightCanvas
+            />
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {relatedEngagements.map((e) => (
-                <div key={e.slug} className="p-6 rounded bg-navy-900 border border-navy-800">
-                  <span className="text-xs font-bold uppercase tracking-wider text-gold-500">
+                <div key={e.slug} className="p-6 rounded-sm bg-white border border-slate-200">
+                  <span className="text-xs font-sans font-semibold uppercase tracking-[0.08em] text-ink">
                     {e.clientName}
                   </span>
-                  <h4 className="font-display text-xl text-white mt-1">{e.title}</h4>
-                  <p className="text-xs text-slate-300 mt-2">{e.executiveSummary}</p>
-                  <div className="mt-6 pt-4 border-t border-navy-800">
+                  <h3 className="font-sans text-lg font-semibold text-ink mt-1">{e.title}</h3>
+                  <p className="text-sm text-muted mt-2 leading-relaxed">{e.executiveSummary}</p>
+                  <div className="mt-5 pt-4 border-t border-slate-200">
                     <Link
                       href={`/engagements/${e.slug}`}
-                      className="text-xs font-semibold text-gold-400 hover:text-gold-300 inline-flex items-center gap-1"
+                      className="text-xs font-sans font-semibold uppercase tracking-[0.08em] text-ink hover:text-gold-700 inline-flex items-center gap-1.5"
                     >
-                      Read Engagement Details <ArrowRight className="w-3.5 h-3.5" />
+                      Read Engagement Details <ArrowRight className="w-3.5 h-3.5 text-gold-700" />
                     </Link>
                   </div>
                 </div>
@@ -199,19 +197,19 @@ export default async function IndustryDetailPage({ params }: Props) {
         </section>
       )}
 
-      {/* CTA */}
-      <section className="py-20 bg-navy-950 text-center">
+      {/* CTA (MIDNIGHT #0E1624) */}
+      <section className="py-14 sm:py-16 bg-navy-950 text-white text-center border-b border-navy-800">
         <div className="max-w-3xl mx-auto px-4">
-          <h3 className="font-display text-3xl text-white">
+          <h2 className="font-display font-semibold text-[30px] md:text-[42px] text-white leading-[1.15]">
             Discuss your requirement in {sector.name}.
-          </h3>
-          <p className="text-sm text-slate-400 mt-2">
+          </h2>
+          <p className="text-base text-slate-200 mt-3 max-w-[70ch] mx-auto leading-[1.7]">
             Schedule an initial consultation to diagnose your organization&apos;s specific challenges.
           </p>
           <div className="mt-6">
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center h-12 px-7 text-xs font-semibold uppercase tracking-wider text-navy-950 bg-gold-500 hover:bg-gold-400 rounded-sm"
+              className="inline-flex items-center justify-center h-11 px-7 text-xs font-sans font-semibold uppercase tracking-[0.08em] text-navy-950 bg-gold-500 hover:bg-gold-400 rounded-sm transition-colors"
             >
               Consult On {sector.name}
             </Link>
@@ -221,4 +219,3 @@ export default async function IndustryDetailPage({ params }: Props) {
     </div>
   );
 }
-

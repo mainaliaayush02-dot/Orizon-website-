@@ -19,22 +19,22 @@ export default function Footer() {
                 />
               </div>
               <div className="flex flex-col">
-                <span className="font-display font-semibold text-xl tracking-wider text-white">
+                <span className="font-display font-semibold text-xl tracking-[0.08em] text-white">
                   ORIZON
                 </span>
-                <span className="font-sans text-[10px] uppercase tracking-[0.2em] text-gold-400 font-medium -mt-0.5">
+                <span className="font-sans text-[10px] uppercase tracking-[0.2em] text-gold-500 font-medium -mt-0.5">
                   Consulting Group
                 </span>
               </div>
             </Link>
-            <p className="text-sm text-slate-300 max-w-sm leading-relaxed">
+            <p className="text-sm text-slate-300 max-w-sm leading-[1.7]">
               Multidisciplinary business consulting and project management firm helping organizations solve complex challenges, build capability, and turn strategic ambition into measurable execution.
             </p>
             <div className="pt-2">
-              <p className="text-xs uppercase tracking-widest text-gold-400 font-semibold">
+              <p className="text-xs uppercase tracking-[0.1em] text-gold-500 font-semibold">
                 Primary Positioning
               </p>
-              <p className="text-sm font-display italic text-white mt-1">
+              <p className="text-sm font-sans text-white mt-1">
                 &ldquo;The right solution before the right provider.&rdquo;
               </p>
             </div>
@@ -116,7 +116,7 @@ export default function Footer() {
             <div className="space-y-2 text-sm text-slate-300">
               <p className="font-medium text-white">Kathmandu, Nepal</p>
               <p className="text-xs text-slate-400">Centrally Located Corporate Advisory</p>
-              <p className="pt-2 text-gold-400 font-mono text-xs">contact@orizonconsultinggroup.com</p>
+              <p className="pt-2 text-gold-400 font-sans tabular-nums text-xs">contact@orizonconsultinggroup.com</p>
               <div className="pt-3">
                 <Link
                   href="/contact"

@@ -1,64 +1,72 @@
 import React from 'react';
 import Link from 'next/link';
-import SectionHeader from '@/components/common/SectionHeader';
 import { CONSULTING_PRACTICES, PM_DOMAINS } from '@/data/content';
-import { Compass, Layers, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Compass, Layers, ArrowRight } from 'lucide-react';
 
 export const metadata = {
   title: 'What We Do | Consulting & Project Management | Orizon Consulting Group',
-  description: 'Two complementary functions: Strategic Consulting and Project Management. From understanding the problem to executing the solution.',
+  description:
+    'Two complementary functions: Strategic Consulting and Project Management. From understanding the problem to executing the solution.',
   alternates: { canonical: '/what-we-do' },
 };
 
 export default function WhatWeDoPage() {
   return (
-    <div className="flex flex-col w-full bg-navy-950">
-      <section className="py-20 lg:py-28 border-b border-navy-800">
+    <div className="flex flex-col w-full bg-white text-ink">
+      {/* HERO (MIDNIGHT #0E1624) */}
+      <section className="py-12 lg:py-16 bg-navy-950 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <span className="text-xs uppercase tracking-[0.16em] font-semibold text-gold-500">
+          <div className="max-w-[70ch]">
+            <span className="text-xs font-sans uppercase tracking-[0.12em] font-semibold text-gold-500">
               Our Core Functions
             </span>
-            <h1 className="font-display font-medium text-4xl sm:text-6xl text-white tracking-tight mt-2">
+            <h1 className="font-display font-semibold text-[36px] md:text-[56px] text-white tracking-[0.02em] leading-[1.15] mt-2">
               Consulting + Project Management.
             </h1>
-            <p className="mt-6 text-lg text-slate-300 leading-relaxed font-light">
-              We combine two complementary capabilities designed to take organizations from understanding the real problem to executing the solution with institutional discipline.
+            <p className="mt-4 text-base text-slate-200 leading-[1.7] font-normal">
+              We combine two complementary capabilities designed to take organizations from understanding the real problem to executing the solution with discipline.
             </p>
           </div>
         </div>
       </section>
 
-      {/* DUAL PRACTICE COMPARISON */}
-      <section className="py-24 bg-navy-900 border-b border-navy-800">
+      {/* DUAL PRACTICE COMPARISON (WHITE #FFFFFF) */}
+      <section className="py-14 sm:py-16 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Consulting */}
-            <div className="p-8 sm:p-10 rounded-lg bg-navy-950 border border-navy-800 flex flex-col justify-between">
+            <div className="p-6 sm:p-8 rounded-sm bg-pearl border border-slate-200 border-t-4 border-t-gold-700 flex flex-col justify-between">
               <div>
-                <div className="w-12 h-12 rounded bg-navy-900 border border-gold-500/40 flex items-center justify-center text-gold-400 mb-6">
-                  <Compass className="w-6 h-6" />
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 rounded-sm bg-white border border-slate-200 flex items-center justify-center text-gold-700">
+                    <Compass className="w-5 h-5" />
+                  </div>
+                  <span className="text-xs font-sans tabular-nums uppercase tracking-[0.1em] text-ink font-semibold">
+                    Function 01
+                  </span>
                 </div>
-                <span className="text-xs font-mono uppercase tracking-widest text-gold-400 font-semibold">
-                  FUNCTION 01
-                </span>
-                <h2 className="font-display text-3xl text-white mt-1">Strategic Consulting</h2>
-                <p className="text-sm italic text-gold-400/90 mt-2">
-                  &ldquo;Strategy that starts with understanding.&rdquo;
+                <h2 className="font-sans text-xl sm:text-2xl font-semibold text-ink">
+                  Strategic Consulting
+                </h2>
+                <p className="text-sm font-medium text-muted mt-1.5">
+                  Strategy that starts with understanding.
                 </p>
-                <p className="text-sm text-slate-300 mt-4 leading-relaxed">
+                <p className="text-base text-muted mt-3 leading-[1.7] max-w-[70ch]">
                   Consulting identifies the problem, determines why it is happening, establishes what should be done, and designs what capability is required.
                 </p>
 
-                <div className="mt-8 pt-6 border-t border-navy-800 space-y-3">
-                  <h4 className="text-xs uppercase tracking-wider text-gold-400 font-semibold">
-                    Seven Capability Practices:
-                  </h4>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-300">
+                <div className="mt-6 pt-5 border-t border-slate-200 space-y-3">
+                  <h3 className="text-xs font-sans uppercase tracking-[0.1em] text-ink font-semibold">
+                    Seven Capability Practices
+                  </h3>
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-ink">
                     {CONSULTING_PRACTICES.map((p) => (
-                      <li key={p.slug} className="flex items-center gap-1.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-gold-500" />
-                        <Link href={`/what-we-do/consulting/${p.slug}`} className="hover:text-gold-400">
+                      <li key={p.slug} className="flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-gold-700 shrink-0" />
+                        <Link
+                          href={`/what-we-do/consulting/${p.slug}`}
+                          className="hover:text-gold-700 transition-colors"
+                        >
                           {p.title}
                         </Link>
                       </li>
@@ -67,41 +75,45 @@ export default function WhatWeDoPage() {
                 </div>
               </div>
 
-              <div className="mt-10 pt-6 border-t border-navy-800">
+              <div className="mt-8 pt-5 border-t border-slate-200">
                 <Link
                   href="/what-we-do/consulting"
-                  className="inline-flex items-center text-xs font-semibold uppercase tracking-wider text-gold-400 hover:text-gold-300"
+                  className="inline-flex items-center gap-1.5 text-xs font-sans font-semibold uppercase tracking-[0.08em] text-navy-950 bg-gold-500 hover:bg-gold-400 px-5 py-2.5 rounded-sm transition-colors"
                 >
-                  Explore Consulting Practice Hub <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
+                  Explore Consulting Hub <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </div>
 
             {/* Project Management */}
-            <div className="p-8 sm:p-10 rounded-lg bg-navy-950 border border-navy-800 flex flex-col justify-between">
+            <div className="p-6 sm:p-8 rounded-sm bg-pearl border border-slate-200 border-t-4 border-t-gold-700 flex flex-col justify-between">
               <div>
-                <div className="w-12 h-12 rounded bg-navy-900 border border-gold-500/40 flex items-center justify-center text-gold-400 mb-6">
-                  <Layers className="w-6 h-6" />
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 rounded-sm bg-white border border-slate-200 flex items-center justify-center text-gold-700">
+                    <Layers className="w-5 h-5" />
+                  </div>
+                  <span className="text-xs font-sans tabular-nums uppercase tracking-[0.1em] text-ink font-semibold">
+                    Function 02
+                  </span>
                 </div>
-                <span className="text-xs font-mono uppercase tracking-widest text-gold-400 font-semibold">
-                  FUNCTION 02
-                </span>
-                <h2 className="font-display text-3xl text-white mt-1">Project Management</h2>
-                <p className="text-sm italic text-gold-400/90 mt-2">
-                  &ldquo;Turning strategy into execution.&rdquo;
+                <h2 className="font-sans text-xl sm:text-2xl font-semibold text-ink">
+                  Project Management
+                </h2>
+                <p className="text-sm font-medium text-muted mt-1.5">
+                  Turning strategy into execution.
                 </p>
-                <p className="text-sm text-slate-300 mt-4 leading-relaxed">
-                  Project management provides the structure, accountability, and execution discipline required to turn approved strategies and objectives into results.
+                <p className="text-base text-muted mt-3 leading-[1.7] max-w-[70ch]">
+                  Project management provides the structure, accountability, and execution discipline required to turn approved strategies into measurable results.
                 </p>
 
-                <div className="mt-8 pt-6 border-t border-navy-800 space-y-3">
-                  <h4 className="text-xs uppercase tracking-wider text-gold-400 font-semibold">
-                    Eleven Functional Domains:
-                  </h4>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-300">
+                <div className="mt-6 pt-5 border-t border-slate-200 space-y-3">
+                  <h3 className="text-xs font-sans uppercase tracking-[0.1em] text-ink font-semibold">
+                    Eleven Functional Domains
+                  </h3>
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-muted">
                     {PM_DOMAINS.map((d) => (
-                      <li key={d.number} className="flex items-center gap-1.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-gold-500" />
+                      <li key={d.number} className="flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-gold-700 shrink-0" />
                         <span>{d.title}</span>
                       </li>
                     ))}
@@ -109,12 +121,12 @@ export default function WhatWeDoPage() {
                 </div>
               </div>
 
-              <div className="mt-10 pt-6 border-t border-navy-800">
+              <div className="mt-8 pt-5 border-t border-slate-200">
                 <Link
                   href="/what-we-do/project-management"
-                  className="inline-flex items-center text-xs font-semibold uppercase tracking-wider text-gold-400 hover:text-gold-300"
+                  className="inline-flex items-center gap-1.5 text-xs font-sans font-semibold uppercase tracking-[0.08em] text-navy-950 bg-gold-500 hover:bg-gold-400 px-5 py-2.5 rounded-sm transition-colors"
                 >
-                  Explore Project Management Practice <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
+                  Explore Project Management <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </div>
@@ -124,4 +136,3 @@ export default function WhatWeDoPage() {
     </div>
   );
 }
-

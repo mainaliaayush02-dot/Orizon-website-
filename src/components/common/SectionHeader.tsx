@@ -18,27 +18,31 @@ export default function SectionHeader({
   const isCentered = align === 'center';
 
   return (
-    <div className={`mb-10 md:mb-14 ${isCentered ? 'text-center max-w-3xl mx-auto' : 'max-w-3xl'}`}>
+    <div className={`mb-8 md:mb-10 ${isCentered ? 'text-center max-w-[70ch] mx-auto' : 'max-w-[70ch]'}`}>
       {eyebrow && (
-        <div className={`flex items-center gap-2.5 mb-3.5 ${isCentered ? 'justify-center' : ''}`}>
-          <span className="w-4 h-[1.5px] bg-gold-500" />
-          <span className="text-[11px] sm:text-xs uppercase tracking-[0.18em] font-semibold text-gold-400">
+        <div className={`flex items-center gap-2.5 mb-2.5 ${isCentered ? 'justify-center' : ''}`}>
+          <span className={`w-6 h-[2px] ${lightCanvas ? 'bg-gold-700' : 'bg-gold-500'}`} />
+          <span
+            className={`text-xs font-sans uppercase tracking-[0.12em] font-semibold ${
+              lightCanvas ? 'text-ink' : 'text-gold-500'
+            }`}
+          >
             {eyebrow}
           </span>
         </div>
       )}
       <h2
-        className={`font-display font-medium text-3xl sm:text-4xl md:text-5xl leading-[1.16] tracking-tight ${
-          lightCanvas ? 'text-slate-900' : 'text-slate-100'
+        className={`font-sans font-medium uppercase text-[18px] md:text-[24px] leading-[1.3] tracking-[0.1em] ${
+          lightCanvas ? 'text-ink' : 'text-gold-500'
         }`}
       >
         {title}
       </h2>
       {subtitle && (
         <p
-          className={`mt-4 text-base sm:text-lg leading-relaxed ${
-            lightCanvas ? 'text-slate-700' : 'text-slate-300'
-          } font-sans font-normal`}
+          className={`mt-3 text-base leading-[1.7] font-sans font-normal ${
+            lightCanvas ? 'text-muted' : 'text-slate-300'
+          }`}
         >
           {subtitle}
         </p>

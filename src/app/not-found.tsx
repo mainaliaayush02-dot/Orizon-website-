@@ -7,19 +7,19 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <div className="min-h-[calc(100vh-72px)] flex items-center justify-center bg-navy-950 py-20 px-4">
-      <div className="max-w-md w-full p-8 rounded-lg bg-navy-900 border border-navy-800 text-center">
-        <span className="font-mono text-3xl font-bold text-gold-500">404</span>
-        <h1 className="font-display text-2xl text-white mt-2">
+    <div className="min-h-[calc(100vh-80px)] flex items-center justify-center bg-pearl py-16 px-4 text-ink">
+      <div className="max-w-md w-full p-8 rounded-sm bg-white border border-slate-200 border-t-4 border-t-gold-700 text-center">
+        <span className="font-sans tabular-nums text-3xl font-semibold text-ink">404</span>
+        <h1 className="font-display font-semibold text-2xl sm:text-3xl text-ink mt-2">
           Page not found.
         </h1>
-        <p className="text-xs text-slate-400 mt-3 leading-relaxed">
-          The requested institutional route does not exist or has been restructured.
+        <p className="text-sm text-muted mt-3 leading-[1.6]">
+          The requested page does not exist or has been relocated.
         </p>
         <div className="mt-6">
           <Link
             href="/"
-            className="inline-flex items-center justify-center h-10 px-5 text-xs font-semibold uppercase tracking-wider text-navy-950 bg-gold-500 hover:bg-gold-400 rounded-sm"
+            className="inline-flex items-center justify-center h-10 px-5 text-xs font-sans font-semibold uppercase tracking-[0.08em] text-navy-950 bg-gold-500 hover:bg-gold-400 rounded-sm transition-colors"
           >
             Return to Homepage
           </Link>
@@ -28,4 +28,3 @@ export default function NotFound() {
     </div>
   );
 }
-

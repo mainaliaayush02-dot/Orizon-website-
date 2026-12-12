@@ -135,10 +135,10 @@ export default function Header() {
               />
             </div>
             <div className="flex flex-col min-w-0">
-              <span className="font-display font-medium text-[16px] sm:text-[19px] tracking-[0.08em] text-white group-hover:text-gold-400 transition-colors leading-tight truncate">
+              <span className="font-display font-semibold text-[18px] sm:text-[20px] tracking-[0.08em] text-white group-hover:text-gold-500 transition-colors leading-tight truncate">
                 ORIZON
               </span>
-              <span className="font-sans text-[8px] sm:text-[9.5px] uppercase tracking-[0.2em] sm:tracking-[0.24em] text-gold-400 font-semibold leading-tight mt-0.5 truncate">
+              <span className="font-sans text-[8px] sm:text-[9px] uppercase tracking-[0.2em] sm:tracking-[0.24em] text-gold-500 font-medium leading-tight mt-0.5 truncate">
                 Consulting Group
               </span>
             </div>
@@ -160,9 +160,9 @@ export default function Header() {
                   <div key={item.name} className="relative group py-6">
                     <Link
                       href={item.href}
-                      className={`whitespace-nowrap flex items-center gap-1 text-[12px] 2xl:text-[13px] font-sans font-medium tracking-[0.02em] px-2.5 2xl:px-3 py-1.5 transition-colors duration-150 ${
+                      className={`whitespace-nowrap flex items-center gap-1 text-[12px] 2xl:text-[13px] font-sans font-medium tracking-[0.02em] px-2.5 2xl:px-3 py-1.5 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-500 rounded-sm ${
                         isActive
-                          ? 'text-gold-400 font-semibold'
+                          ? 'text-gold-500 font-semibold'
                           : 'text-slate-200 hover:text-white'
                       }`}
                     >
@@ -190,9 +190,9 @@ export default function Header() {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className={`whitespace-nowrap text-[12px] 2xl:text-[13px] font-sans font-medium tracking-[0.02em] px-2.5 2xl:px-3 py-1.5 transition-colors duration-150 relative ${
+                  className={`whitespace-nowrap text-[12px] 2xl:text-[13px] font-sans font-medium tracking-[0.02em] px-2.5 2xl:px-3 py-1.5 transition-colors duration-150 relative focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-500 rounded-sm ${
                     isActive
-                      ? 'text-gold-400 font-semibold after:content-[""] after:absolute after:bottom-0 after:left-2.5 after:right-2.5 after:h-[2px] after:bg-gradient-to-r after:from-gold-500/70 after:via-gold-400 after:to-gold-500/70 after:rounded-full'
+                      ? 'text-gold-500 font-semibold after:content-[""] after:absolute after:bottom-0 after:left-2.5 after:right-2.5 after:h-[2px] after:bg-gold-500'
                       : 'text-slate-200 hover:text-white'
                   }`}
                 >
@@ -311,7 +311,7 @@ export default function Header() {
                                 : 'text-slate-200 hover:text-white'
                             }`}
                           >
-                            <span className="text-[11px] font-mono text-gold-500/80 mr-2">
+                            <span className="text-[11px] font-sans tabular-nums text-gold-500/80 mr-2">
                               0{idx + 1}.
                             </span>
                             {item.name}
@@ -363,7 +363,7 @@ export default function Header() {
                       }`}
                     >
                       <span className="text-sm font-medium tracking-wide">
-                        <span className="text-[11px] font-mono text-gold-500/80 mr-2">
+                        <span className="text-[11px] font-sans tabular-nums text-gold-500/80 mr-2">
                           0{idx + 1}.
                         </span>
                         {item.name}
@@ -386,11 +386,11 @@ export default function Header() {
                 </Link>
 
                 <div className="p-3.5 rounded-sm bg-navy-900/60 border border-navy-800 text-center">
-                  <p className="text-[11px] font-mono uppercase tracking-widest text-gold-400">
+                  <p className="text-[11px] font-sans tabular-nums uppercase tracking-widest text-gold-400">
                     Kathmandu Headquarters
                   </p>
                   <p className="text-xs text-slate-300 mt-1">Kathmandu, Nepal</p>
-                  <p className="text-[11px] text-slate-400 font-mono mt-0.5">
+                  <p className="text-[11px] text-slate-400 font-sans tabular-nums mt-0.5">
                     contact@orizonconsultinggroup.com
                   </p>
                 </div>

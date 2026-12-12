@@ -11,27 +11,29 @@ const config: Config = {
     extend: {
       colors: {
         navy: {
-          950: '#060B14', // Midnight Navy (Canvas Base)
-          900: '#0A1124', // Prussian Navy (Primary Brand Surface)
-          800: '#121F3D', // Deep Sea (Elevated Dark Cards)
-          700: '#1E2E55', // Border Slate
-          600: '#2A3F70',
+          950: '#0E1624', // Brand Midnight (Dark Backgrounds & Body Text)
+          900: '#152033', // Elevated Midnight Card Surface
+          800: '#22314B', // Subtle Midnight Border
+          700: '#2F4263', // Secondary Slate Border
+          600: '#3D547C',
         },
         gold: {
-          200: '#F4EBD0', // Luminous Glow
-          400: '#DFCA8E', // Champagne Gold (Hover & Highlight)
-          500: '#C5A059', // Refined Metallic Gold (Primary Accent)
-          700: '#8C6D3B', // Antique Bronze (Rules & Borders)
+          200: '#FEF0CC', // Soft Luminance
+          400: '#FCDB93', // Highlight Gold (Glows & Hover Highlights)
+          500: '#EEB763', // Orizon Gold (Primary Accent & Dark Headings/Buttons)
+          700: '#B07932', // Deep Bronze (Hover, Thin Dividers, Icons, Accents)
         },
-        alabaster: '#FBFBFA', // Primary Editorial Light Canvas
-        pearl: '#F3F4F6',     // Soft Light Card Surface
+        alabaster: '#FFFFFF', // Brand White Page Background
+        pearl: '#F8F6F2',     // Brand Warm Light Surface (Callouts & Soft Cards)
+        ink: '#0E1624',       // Midnight Text on Light
+        muted: '#475569',     // Muted Supporting Text on Light
       },
       fontFamily: {
         display: ['var(--font-cormorant)', 'serif'],
-        sans: ['var(--font-jakarta)', 'sans-serif'],
+        sans: ['var(--font-montserrat)', 'sans-serif'],
       },
       letterSpacing: {
-        widest: '0.12em',
+        widest: '0.1em',
       },
     },
   },
@@ -39,4 +41,3 @@ const config: Config = {
 };
 
 export default config;
-
