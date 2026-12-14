@@ -1,3 +1,4 @@
+
 import type { Metadata, Viewport } from 'next';
 import { Cormorant_Garamond, Montserrat } from 'next/font/google';
 import Header from '@/components/common/Header';
@@ -26,6 +27,12 @@ const montserrat = Montserrat({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.orizonconsultinggroup.com'),
+
+  // Google Search Console Verification
+  verification: {
+    google: 'sjEM_4JSJoViM2XHFyWx55-D5pb_VSbxc6QfT7A2IYg',
+  },
+
   title: 'Orizon Consulting Group | Expanding Organizational Horizon',
   description:
     'Multidisciplinary business consulting and project management firm in Kathmandu, Nepal. The right solution before the right provider.',
